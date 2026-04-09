@@ -1,7 +1,9 @@
 import app from './app';
+import { env } from './config/env';
 
-const port = Number(process.env.PORT) || 3000;
+const { PORT } = env;
 
-app.listen(port, () => {
-  console.log(`Server is running on http://localhost:${port}`);
+app.listen(PORT, () => {
+  console.log(`[server] Listening on http://localhost:${PORT}`);
+  console.log(`[server] Environment: ${env.NODE_ENV}`);
 });
