@@ -26,8 +26,14 @@ const getRequiredEnv = (name: string): string => {
   return value;
 };
 
+const getOptionalEnv = (name: string): string | undefined => {
+  const value = process.env[name]?.trim();
+  return value ? value : undefined;
+};
+
 export const env = {
   NODE_ENV: process.env.NODE_ENV ?? 'development',
   PORT: parsePort(process.env.PORT),
   DATABASE_URL: getRequiredEnv('DATABASE_URL'),
+  GITHUB_TOKEN: getOptionalEnv('GITHUB_TOKEN'),
 } as const;
